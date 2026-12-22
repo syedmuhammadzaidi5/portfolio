@@ -1,0 +1,25 @@
+---
+description: Next.js App Router structure and component conventions
+globs: app/**/*.{ts,tsx},components/**/*.{ts,tsx},lib/**/*.{ts,tsx},content/**/*.ts
+alwaysApply: false
+---
+
+# Next.js architecture
+
+- Use App Router and Server Components by default.
+- Add `"use client"` only for interactivity: forms, menus, charts.
+- Put mutations in Server Actions or route handlers under `lib/actions` or `app/api`.
+- Follow folders in `ARCHITECTURE.md`: `(public)`, `(auth)`, `admin`, `student`.
+- Import dummy content from `@/content/...`.
+- Keep components small. Do not leave non-functional buttons.
+- Use TypeScript strict types. Avoid `any`.
+
+```tsx
+// BAD
+"use client";
+export default function AboutPage() { ... }
+
+// GOOD
+import { siteProfile } from "@/content/site";
+export default function AboutPage() { ... }
+```

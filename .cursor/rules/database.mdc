@@ -1,0 +1,15 @@
+---
+description: PostgreSQL and Supabase schema conventions
+globs: supabase/**/*.{sql,md},scripts/**/*.{js,mjs,ts}
+alwaysApply: false
+---
+
+# Database
+
+- Follow `DATABASE_SCHEMA.md`. UUID primary keys, foreign keys, timestamps, and indexes.
+- Put schema changes in numbered files under `supabase/migrations/`.
+- Put placeholder seed data in `supabase/seed.sql`.
+- Do not seed real passwords or real owner credentials.
+- `profiles.id` references `auth.users(id)`.
+- Store class times in UTC.
+- Apply migrations with `npm run db:apply`. Never paste the database password into SQL files.

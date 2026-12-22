@@ -1,0 +1,23 @@
+---
+description: Authentication, secrets, and authorization rules for the portfolio LMS
+alwaysApply: true
+---
+
+# Security
+
+- Never commit `.env`, database passwords, or `SUPABASE_SERVICE_ROLE_KEY`.
+- Never expose the service role key to Client Components or `NEXT_PUBLIC_` vars.
+- Never trust client-side role or status. Load `profiles.role` and `profiles.status` on the server.
+- Never allow a user to promote themselves to admin.
+- Students start as `pending` and cannot use `/student` until approved.
+- Private files use signed URLs after an authorization check.
+- Validate mutation input with Zod on the server.
+- Enable RLS on application tables. Public reads are limited to published CMS rows.
+
+```ts
+// BAD
+const role = formData.get("role");
+
+// GOOD
+const profile = await requireAdmin();
+```

@@ -1,0 +1,22 @@
+---
+description: Keep public copy, dummy data, and CMS content accurate and easy to edit
+alwaysApply: true
+---
+
+# Content accuracy
+
+- Edit dummy public content in `content/*.ts` only. Do not hard-code owner details in pages.
+- Every placeholder string must be obviously fake or labeled placeholder, for example `Owner Name` or `Placeholder organization`.
+- Contact email, phone, and social URLs stay empty or clearly marked until the owner provides them.
+- German course levels are only `A1`, `A2`, `B1`, and `B2`.
+- Blog and CMS records shown publicly must be `published`. Drafts stay hidden.
+- Database seed text must match the same placeholder rules as `content/`.
+- When the owner supplies real data, update `content/` first, then seed/CMS rows.
+
+```ts
+// BAD
+email: "owner@gmail.com"
+
+// GOOD
+email: "" // add the owner's real email later
+```

@@ -1,0 +1,21 @@
+---
+description: Core project workflow, identity, and task-tracking rules
+alwaysApply: true
+---
+
+# Project core
+
+- This site belongs to the friend/owner, not the developer. Never use the developer's name, bio, jobs, education, or social links.
+- Until real owner data is provided, use placeholder copy from `content/`. Display name stays `Owner Name`.
+- Do not invent licenses, degrees, employers, registration numbers, or achievements.
+- `TASKS.md` is the source of truth. Implement one dependency-ready task at a time unless the user explicitly asks to jump ahead.
+- After a task: update `TASKS.md`, related docs, run TypeScript checks, and fix failures before marking it complete.
+- Keep public veterinary pages educational. Do not present the site as a clinic or offer diagnoses.
+
+```ts
+// BAD
+const owner = "Muhammad Zaidi";
+
+// GOOD
+import { siteProfile } from "@/content/site";
+```
